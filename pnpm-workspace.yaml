@@ -7,10 +7,10 @@ allowBuilds:
   esbuild: true
 
 catalog:
-  '@types/node': ^26.6.6
+  '@types/node': ^26.6.12
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   vite-plus: 1.11.1
-  typescript: ^7.0.2
+  typescript: ^7.1.2
   drizzle-orm: ^0.45.4
   zod: ^4.6.7
 
