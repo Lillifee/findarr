@@ -89,7 +89,7 @@ export const RadarrQueueItemSchema = BaseQueueItemSchema.extend({
   movieId: z.number().optional(),
 })
   .refine((data) => data.movieId !== undefined, {
-    message: 'Must have movieId for Radarr queue item',
+    error: 'Must have movieId for Radarr queue item',
   })
   .transform((data) => ({
     ...data,
@@ -102,7 +102,7 @@ export const SonarrQueueItemSchema = BaseQueueItemSchema.extend({
   seriesId: z.number().optional(),
 })
   .refine((data) => data.seriesId !== undefined, {
-    message: 'Must have seriesId for Sonarr queue item',
+    error: 'Must have seriesId for Sonarr queue item',
   })
   .transform((data) => ({
     ...data,
