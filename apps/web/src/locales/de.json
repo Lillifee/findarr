@@ -120,7 +120,7 @@
     },
     "complete": {
       "title": "Alles erledigt",
-      "message": "Du hast alle Einträge in deinem aktuellen Bereich bewertet. Erhöhe deinen Abstimmungsbereich in den Einstellungen, um mehr zu bewerten.",
+      "message": "Schau in ein paar Tagen nach neuen Titeln oder erweitere deinen Abstimmungsbereich in den Einstellungen.",
       "nextUp": "Als Nächstes",
       "openSettings": "Einstellungen öffnen"
     }

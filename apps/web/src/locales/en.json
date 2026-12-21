@@ -120,7 +120,7 @@
     },
     "complete": {
       "title": "All done",
-      "message": "You have voted on every item in your current range. Increase your voting range in settings to vote on more.",
+      "message": "Check back in a few days for new titles, or expand your voting range in settings.",
       "nextUp": "Next up",
       "openSettings": "Open settings"
     }
