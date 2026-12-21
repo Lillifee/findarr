@@ -8,8 +8,8 @@ allowBuilds:
 
 catalog:
   '@types/node': ^26.6.6
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
-  vite-plus: 1.7.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vite-plus: 1.11.1
   typescript: ^7.0.2
   drizzle-orm: ^0.45.4
   zod: ^4.6.7
