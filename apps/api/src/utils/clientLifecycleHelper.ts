@@ -22,7 +22,7 @@ export function createClientLifecycle<TSettings, TClient>(
 
   async function reload(): Promise<void> {
     if (reloadPromise) {
-      return reloadPromise;
+      await reloadPromise;
     }
 
     reloadPromise = (async () => {
