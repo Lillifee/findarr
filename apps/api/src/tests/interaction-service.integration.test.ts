@@ -207,6 +207,7 @@ describe('interaction service - integration tests', () => {
       // Verify media was created
       const media = await getMediaByTmdbId(db, 123, 'movie');
       expectDefined(media);
+
       expect(media.tmdbId).toBe(123);
       expect(media.type).toBe('movie');
       expect(media.status).toBe('requested');
@@ -215,6 +216,7 @@ describe('interaction service - integration tests', () => {
       expect(await getInteractionAction(db, user.id, media.id)).toBe('liked');
 
       const preferences = await getUserPreferences(db, user.id);
+
       expect(
         [...preferences.keys()].filter((key) => key.startsWith('movie:cast:')).toSorted(),
       ).toStrictEqual(['movie:cast:1', 'movie:cast:2', 'movie:cast:3', 'movie:cast:4']);
@@ -235,10 +237,12 @@ describe('interaction service - integration tests', () => {
         catalogService,
         interaction,
       );
+
       expect(result).toBeUndefined();
 
       // Verify nothing was created
       const media = await getMediaByTmdbId(db, 123, 'movie');
+
       expect(media).toBeUndefined();
     });
 
@@ -262,7 +266,9 @@ describe('interaction service - integration tests', () => {
 
       // Verify interaction exists
       expect(await getInteractionAction(db, user.id, media.id)).toBe('liked');
+
       const preferencesAfterLike = await getUserPreferences(db, user.id);
+
       expect(preferencesAfterLike.get('movie:genre:28')).toMatchObject({
         likes: 1,
         dislikes: 0,
@@ -318,7 +324,9 @@ describe('interaction service - integration tests', () => {
 
       // Verify only like exists now
       expect(await getInteractionAction(db, user.id, media.id)).toBe('liked');
+
       const preferencesAfterLike = await getUserPreferences(db, user.id);
+
       expect(preferencesAfterLike.get('movie:genre:28')).toMatchObject({
         likes: 1,
         dislikes: 0,
@@ -335,6 +343,7 @@ describe('interaction service - integration tests', () => {
       );
 
       const preferencesAfterSecondDislike = await getUserPreferences(db, user.id);
+
       expect(preferencesAfterSecondDislike.get('movie:genre:28')).toMatchObject({
         likes: 0,
         dislikes: 1,
@@ -377,6 +386,7 @@ describe('interaction service - integration tests', () => {
       );
 
       const preferencesAfterSeasonUpdate = await getUserPreferences(db, user.id);
+
       expect(preferencesAfterSeasonUpdate.get('tv:genre:18')).toMatchObject({
         likes: 1,
         dislikes: 0,
@@ -403,6 +413,7 @@ describe('interaction service - integration tests', () => {
 
       const media = await getMediaByTmdbId(db, 123, 'movie');
       expectDefined(media);
+
       expect(media.status).toBe('requested');
     });
 
@@ -455,9 +466,11 @@ describe('interaction service - integration tests', () => {
 
       const media = await getMediaByTmdbId(db, 123, 'movie');
       expectDefined(media);
+
       expect(media.status).toBe('none');
 
       const votes = await getVoteCounts(db, media.id);
+
       expect(votes.likes).toBe(0);
       expect(votes.dislikes).toBe(3);
     });
@@ -500,8 +513,10 @@ describe('interaction service - integration tests', () => {
 
       expect(result.results).toHaveLength(2);
       expect(result.page).toBe(1);
+
       // Verify both items are present (order may vary)
       const ids = result.results.map((r) => r.tmdbId);
+
       expect(ids).toContain(123);
       expect(ids).toContain(456);
       expect(tmdb.details).toHaveBeenCalledTimes(2);
@@ -512,6 +527,7 @@ describe('interaction service - integration tests', () => {
       expectDefined(user);
 
       const result = await getUserInteractionsEnriched(tmdb, db, {}, user);
+
       expect(result).toStrictEqual({ results: [], page: 1 });
     });
 
@@ -838,8 +854,10 @@ describe('interaction service - integration tests', () => {
 
       const media = await getMediaByTmdbId(db, 123, 'movie');
       expectDefined(media);
+
       // Status is still marked requested (arr forwarding is best-effort, non-fatal)
       expect(media.status).toBe('requested');
+
       // request was attempted but returned empty object (not configured)
       await vi.waitFor(() => {
         expect(radarrService.requestMedia).toHaveBeenCalled();

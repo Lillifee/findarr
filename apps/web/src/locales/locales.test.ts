@@ -18,12 +18,14 @@ const deKeys = new Set(collectKeys(de));
 describe('locales', () => {
   it('de.json contains every key that en.json has', () => {
     const missing = enKeys.filter((key) => !deKeys.has(key));
+
     expect(missing, `Missing keys in de.json:\n  ${missing.join('\n  ')}`).toStrictEqual([]);
   });
 
   it('de.json has no extra keys that en.json does not have', () => {
     const enKeySet = new Set(enKeys);
     const extra = [...deKeys].filter((key) => !enKeySet.has(key));
+
     expect(extra, `Extra keys in de.json not in en.json:\n  ${extra.join('\n  ')}`).toStrictEqual(
       [],
     );

@@ -30,6 +30,7 @@ describe('setup', () => {
         "SELECT name FROM sqlite_master WHERE type='table' AND name='user_media_interactions'",
       )
       .get();
+
     expect(requests).toBeTruthy();
   });
 });
