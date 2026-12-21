@@ -26,6 +26,7 @@ describe('schemas', () => {
 
     it('should coerce PORT from string to number', () => {
       const result = ServerEnvSchema.parse({ ...validEnv, PORT: '8080' });
+
       expect(result.PORT).toBe(8080);
       expect(typeof result.PORT).toBe('number');
     });
@@ -71,12 +72,14 @@ describe('schemas', () => {
 
     it('should apply default values for page and type', () => {
       const result = SearchQuerySchema.parse({ query: 'batman' });
+
       expect(result.page).toBe(1);
       expect(result.type).toBe('both');
     });
 
     it('should coerce page from string to number', () => {
       const result = SearchQuerySchema.parse({ query: 'batman', page: '5' });
+
       expect(result.page).toBe(5);
       expect(typeof result.page).toBe('number');
     });
@@ -161,6 +164,7 @@ describe('schemas', () => {
 
     it('should coerce id from string to number', () => {
       const result = DetailsQuerySchema.parse({ id: '550', type: 'movie' });
+
       expect(result.id).toBe(550);
       expect(typeof result.id).toBe('number');
     });
@@ -216,6 +220,7 @@ describe('schemas', () => {
 
     it('should default role to user', () => {
       const result = CreateUserSchema.parse(validUser);
+
       expect(result.role).toBe('user');
     });
 
@@ -271,6 +276,7 @@ describe('schemas', () => {
 
     it('should coerce id from string to number', () => {
       const result = InteractionIdSchema.parse({ id: '123' });
+
       expect(result.id).toBe(123);
       expect(typeof result.id).toBe('number');
     });

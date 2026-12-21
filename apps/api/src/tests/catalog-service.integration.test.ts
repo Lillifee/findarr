@@ -82,9 +82,11 @@ describe('catalog service - integration tests', () => {
     tmdbService.details.mockResolvedValue(detailsResult);
 
     const search = await catalogService.search({ query: 'test', type: 'movie', page: 0 }, user.id);
+
     expect(search.results).toStrictEqual(searchResult.results);
 
     const details = await catalogService.getMediaDetails({ id: 1, type: 'movie' }, user.id);
+
     expect(details).toBe(detailsResult);
   });
 
@@ -198,6 +200,7 @@ describe('catalog service - integration tests', () => {
     });
 
     const result = await catalogService.search({ query: 'test', type: 'movie', page: 1 }, user.id);
+
     expect(result.results).toStrictEqual(items);
   });
 

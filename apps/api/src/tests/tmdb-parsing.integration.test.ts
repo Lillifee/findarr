@@ -57,6 +57,7 @@ describe('TMDB Parsing Integration Tests - Real API Data', () => {
 
       // Verify first result has expected fields
       const [firstResult] = parsed.results;
+
       expect(firstResult).toBeDefined();
       expect(firstResult?.id).toBeDefined();
 
@@ -76,6 +77,7 @@ describe('TMDB Parsing Integration Tests - Real API Data', () => {
 
       // Verify first TV show has expected fields
       const [firstResult] = parsed.results;
+
       expect(firstResult).toBeDefined();
       expect(firstResult?.id).toBeDefined();
 
@@ -280,6 +282,7 @@ describe('TMDB Parsing Integration Tests - Real API Data', () => {
 
       // Verify vote counts are low
       const allLowVotes = parsed.results.every((r) => r.vote_count <= 50);
+
       expect(allLowVotes).toBe(true);
     });
 
@@ -305,6 +308,7 @@ describe('TMDB Parsing Integration Tests - Real API Data', () => {
       const mediaArray = parsed.results.map((item) => transformMedia(item, genreMap));
 
       expect(mediaArray.length).toBeGreaterThan(0);
+
       for (const media of mediaArray) {
         expect(media.tmdbId).toBeDefined();
         expect(media.type).toBe('movie');
@@ -321,6 +325,7 @@ describe('TMDB Parsing Integration Tests - Real API Data', () => {
       const mediaArray = parsed.results.map((item) => transformMedia(item, genreMap));
 
       expect(mediaArray.length).toBeGreaterThan(0);
+
       for (const media of mediaArray) {
         expect(media.tmdbId).toBeDefined();
         expect(media.type).toBe('tv');
@@ -403,11 +408,13 @@ describe('TMDB Parsing Integration Tests - Real API Data', () => {
 
       for (const id of movieIds) {
         const fixture = loadFixture(`tmdb/movie-${id}.json`);
+
         expect(() => TMDBMovieDetailsSchema.parse(fixture)).not.toThrow();
       }
 
       for (const id of tvIds) {
         const fixture = loadFixture(`tmdb/tv-${id}.json`);
+
         expect(() => TMDBTVDetailsSchema.parse(fixture)).not.toThrow();
       }
     });
@@ -430,7 +437,9 @@ describe('TMDB Parsing Integration Tests - Real API Data', () => {
       expect(buildDateParams('movie', '2020-01-01')).toStrictEqual({
         'primary_release_date.gte': '2020-01-01',
       });
+
       const recentRange = getDateRangeFromDays(30, today);
+
       expect(buildDateParams('tv', recentRange.startDate, recentRange.endDate)).toStrictEqual({
         'air_date.gte': '2026-09-06',
         'air_date.lte': '2026-10-13',

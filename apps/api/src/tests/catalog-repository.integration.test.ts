@@ -35,6 +35,7 @@ describe('catalog repository - integration tests', () => {
       await upsertCatalogCache(db, items);
 
       const cached = await getAllCatalogCache(db);
+
       expect(cached).toHaveLength(2);
       expect(cached[0]?.tmdbId).toBe(1);
       expect(cached[1]?.tmdbId).toBe(2);
@@ -59,6 +60,7 @@ describe('catalog repository - integration tests', () => {
       await upsertCatalogCache(db, [updated]);
 
       const cached = await getAllCatalogCache(db);
+
       expect(cached).toHaveLength(1);
       expect(cached[0]?.name).toBe('Updated');
       // Keywords should be preserved
@@ -68,6 +70,7 @@ describe('catalog repository - integration tests', () => {
     it('should handle empty array', async () => {
       await upsertCatalogCache(db, []);
       const cached = await getAllCatalogCache(db);
+
       expect(cached).toHaveLength(0);
     });
   });
@@ -87,18 +90,22 @@ describe('catalog repository - integration tests', () => {
       ]);
 
       expect(result).toHaveLength(2);
+
       const ids = result.map((m) => m.tmdbId);
+
       expect(ids).toContain(1);
       expect(ids).toContain(2);
     });
 
     it('should return empty array for non-existent items', async () => {
       const result = await getCatalogCacheBatch(db, [{ tmdbId: 999, type: 'movie' }]);
+
       expect(result).toHaveLength(0);
     });
 
     it('should handle empty input array', async () => {
       const result = await getCatalogCacheBatch(db, []);
+
       expect(result).toHaveLength(0);
     });
   });
@@ -113,11 +120,13 @@ describe('catalog repository - integration tests', () => {
       await upsertCatalogCache(db, items);
 
       const result = await getAllCatalogCache(db);
+
       expect(result).toHaveLength(3);
     });
 
     it('should return empty array when cache is empty', async () => {
       const result = await getAllCatalogCache(db);
+
       expect(result).toHaveLength(0);
     });
   });
@@ -140,6 +149,7 @@ describe('catalog repository - integration tests', () => {
       expect(deletedCount).toBe(1);
 
       const remaining = await getAllCatalogCache(db);
+
       expect(remaining).toHaveLength(2);
       expect(remaining.find((m) => m.tmdbId === 3)).toBeUndefined();
     });
@@ -156,6 +166,7 @@ describe('catalog repository - integration tests', () => {
       expect(deletedCount).toBe(2);
 
       const remaining = await getAllCatalogCache(db);
+
       expect(remaining).toHaveLength(0);
     });
 
@@ -197,6 +208,7 @@ describe('catalog repository - integration tests', () => {
       await upsertCatalogCache(db, items);
 
       const result = await listCatalogItemsMissingKeywords(db);
+
       expect(result).toHaveLength(0);
     });
   });
@@ -213,6 +225,7 @@ describe('catalog repository - integration tests', () => {
       await updateCatalogKeywords(db, 1, 'movie', keywords);
 
       const cached = await getAllCatalogCache(db);
+
       expect(cached[0]?.keywords).toStrictEqual(keywords);
     });
 

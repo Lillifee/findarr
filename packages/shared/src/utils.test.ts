@@ -3,6 +3,7 @@ import { getErrorMessage, isDefined, objectEntries, objectKeys } from './utils.j
 describe('helper', () => {
   it('should return true for defined values and false for undefined or null', () => {
     const undefinedValue = undefined;
+
     expect(isDefined('abc')).toBe(true);
     expect(isDefined(undefinedValue)).toBe(false);
     expect(isDefined(null)).toBe(false);
@@ -21,6 +22,7 @@ describe('helper', () => {
 
   it('should return error message from Error object', () => {
     const error = new Error('Test error');
+
     expect(getErrorMessage(error)).toBe('Test error');
     expect(getErrorMessage('error')).toBe('error');
   });
