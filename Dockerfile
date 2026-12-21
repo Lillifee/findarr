@@ -1,11 +1,10 @@
 # syntax=docker/dockerfile:1
 
 # =========================
-# 🏗️ Build stage
+# 📦 Workspace metadata
 # =========================
-# Official Vite+ toolchain image: bundles `vp` + a native build toolchain
-# (build-essential, python3) and provisions the exact Node.js from .node-version.
-FROM ghcr.io/voidzero-dev/vite-plus:1.7.0 AS build
+# Keep the Vite+ version and workspace manifest copies shared by both installs.
+FROM ghcr.io/voidzero-dev/vite-plus:1.11.1 AS workspace
 
 WORKDIR /app
 
@@ -16,6 +15,12 @@ COPY --chown=vp:vp package.json pnpm-lock.yaml pnpm-workspace.yaml .node-version
 COPY --chown=vp:vp packages/shared/package.json ./packages/shared/package.json
 COPY --chown=vp:vp apps/api/package.json ./apps/api/package.json
 COPY --chown=vp:vp apps/web/package.json ./apps/web/package.json
+
+# =========================
+# 🏗️ Build stage
+# =========================
+# The Vite+ image provides a native build toolchain for packages such as better-sqlite3.
+FROM workspace AS build
 
 RUN vp install --frozen-lockfile
 
@@ -36,17 +41,10 @@ RUN cp "$(vp env which node | head -1)" /tmp/node
 # 📦 Production deps stage
 # =========================
 # A separate --prod install so devDependencies (including the vite-plus
-# toolchain) are excluded from the runtime image.
-FROM ghcr.io/voidzero-dev/vite-plus:1.7.0 AS deps
+# toolchain) and the static web app's runtime dependencies are excluded.
+FROM workspace AS deps
 
-WORKDIR /app
-
-COPY --chown=vp:vp package.json pnpm-lock.yaml pnpm-workspace.yaml .node-version ./
-COPY --chown=vp:vp packages/shared/package.json ./packages/shared/package.json
-COPY --chown=vp:vp apps/api/package.json ./apps/api/package.json
-COPY --chown=vp:vp apps/web/package.json ./apps/web/package.json
-
-RUN vp install --frozen-lockfile --prod
+RUN vp install --frozen-lockfile --prod --filter '@findarr/api...'
 
 
 # =========================
@@ -55,7 +53,7 @@ RUN vp install --frozen-lockfile --prod
 # Small, vp-free, glibc runtime. Only the resolved Node.js binary, production
 # dependencies, and built artifacts are copied in. An entrypoint repairs the
 # data-volume ownership on startup, then drops privileges to the `node` user.
-FROM debian:bookworm-slim AS runtime
+FROM debian:trixie-slim AS runtime
 
 WORKDIR /app
 
@@ -82,6 +80,7 @@ RUN groupadd -g 1000 node && useradd -u 1000 -g node -m node
 
 # The exact Node.js from .node-version (official, signature-verified build).
 COPY --from=build /tmp/node /usr/local/bin/node
+RUN node --version
 
 # -------------------------
 # 📁 App files (only what is needed at runtime)
