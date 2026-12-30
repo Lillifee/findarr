@@ -74,10 +74,10 @@ export function createJellyfinLibClient(
   return {
     async testConnection(): Promise<boolean> {
       try {
-        const response = await client.get('/System/Info/Public', { timeout: 5000 });
+        const response = await client.get('/System/Info', { timeout: 5000 });
         return response.status === 200;
       } catch (error) {
-        log.warn({ err: error }, 'Connection test failed');
+        log.error({ err: error }, 'Connection test failed');
         return false;
       }
     },
