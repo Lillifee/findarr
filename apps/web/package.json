@@ -10,11 +10,11 @@
   },
   "dependencies": {
     "@findarr/shared": "workspace:*",
-    "axios": "^1.22.0",
-    "i18next": "^27.2.15",
+    "axios": "^1.23.0",
+    "i18next": "^27.2.17",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-i18next": "^18.0.4",
+    "react-i18next": "^18.0.5",
     "react-router-dom": "^7.18.8",
     "zod": "catalog:"
   },
@@ -22,7 +22,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "autoprefixer": "^10.7.1",
     "jsdom": "^31.3.0",
     "postcss": "^8.5.35",
