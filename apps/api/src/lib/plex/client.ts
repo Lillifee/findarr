@@ -29,7 +29,7 @@ export function createPlexLibClient(baseUrl: string, token: string, appLog: AppL
   };
 
   const getSections = async () => {
-    const response = await client.get('/library/sections');
+    const response = await client.get('/library/sections', { timeout: 5000 });
     return PlexSectionsResponseSchema.parse(response.data).MediaContainer.Directory ?? [];
   };
 
@@ -61,10 +61,10 @@ export function createPlexLibClient(baseUrl: string, token: string, appLog: AppL
   return {
     async testConnection(): Promise<boolean> {
       try {
-        const response = await client.get('/identity', { timeout: 5000 });
-        return response.status === 200;
+        await getSections();
+        return true;
       } catch (error) {
-        log.warn({ err: error }, 'Connection test failed');
+        log.error({ err: error }, 'Connection test failed');
         return false;
       }
     },
