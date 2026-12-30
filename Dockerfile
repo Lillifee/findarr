@@ -4,7 +4,7 @@
 # 📦 Workspace metadata
 # =========================
 # Keep the Vite+ version and workspace manifest copies shared by both installs.
-FROM ghcr.io/voidzero-dev/vite-plus:1.11.1 AS workspace
+FROM ghcr.io/voidzero-dev/vite-plus:1.12.0 AS workspace
 
 WORKDIR /app
 
